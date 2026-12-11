@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}<section class="section">
+    <div class="wrap">
+        <p class="eyebrow">Weddings & events</p>
+        <h1>Gallery</h1>
+        <p>Each event has its own collection.</p>{% for name,photos in groups %}<section class="gallery-group">
+            <h2>{{ name|replace('-',' ')|title }}</h2>
+            <div class="gallery-grid">{% for photo in photos %}<a href="{{ url_for('static',filename=photo) }}"
+                    target="_blank" rel="noopener"><img src="{{ url_for('static',filename=photo) }}" loading="lazy"
+                        alt="{{ name }} floral arrangement"></a>{% endfor %}</div>
+        </section>{% else %}<p>Add photos to <code>static/imgs/wedding-events/event-name/</code> to create a gallery
+            row.</p>{% endfor %}
+    </div>
+</section>{% endblock %}

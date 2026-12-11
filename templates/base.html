@@ -4,10 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#bcbc7f">
     <title>{% block title %}Dill Flowers{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+    <script defer src="{{ url_for('static',filename='app.js') }}"></script>
 </head>
 
 <body>
@@ -15,74 +14,64 @@
         <div class="wrap header-inner"><a class="brand" href="{{ url_for('home') }}"><img
                     src="{{ url_for('static',filename='imgs/VinylStickerLogoTransparent377.png') }}" alt="Dill Flowers"
                     onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Dill Flowers</span></a>
-            <nav>
-                <a href="{{ url_for('home') }}#flowers">Flowers</a>
-                <a href="{{ url_for('home') }}#vouchers">Vouchers</a>
-                <a href="{{ url_for('weddings_events') }}">Weddings</a>
-
-                <a class="instagram-link" href="https://www.instagram.com/dill__flowers?cnvx=MXNrODBnNjFodThnNg=="
-                    target="_blank" rel="noopener noreferrer" aria-label="Dill Flowers on Instagram">
-                    <img src="{{ url_for('static', filename='imgs/insta.png') }}" alt="Instagram">
-                </a>
-
-                <a href="{{ url_for('view_basket') }}">Basket ({{ basket_count }})</a>
-                <button id="open-admin" class="nav-button" type="button">Owner</button>
-            </nav>
-
+            <nav><a href="{{ url_for('home') }}#flowers">Everyday flowers</a><a
+                    href="{{ url_for('home') }}#vouchers">Vouchers</a><a
+                    href="{{ url_for('consultation',kind='weddings-events') }}">Weddings</a><a
+                    href="{{ url_for('consultation',kind='funerals') }}">Funerals</a><a
+                    href="{{ url_for('seasonal') }}">Seasonal</a><button class="delivery-check" type="button"
+                    title="Postcode checker coming soon" disabled>Check delivery postcode (soon)</button><a
+                    class="instagram-link" href="https://www.instagram.com/dill__flowers?cnvx=MXNrODBnNjFodThnNg=="
+                    aria-label="Instagram"><img src="{{ url_for('static',filename='imgs/insta.png') }}"
+                        alt="Instagram"></a><a class="basket-link" href="{{ url_for('basket') }}">Basket ({{
+                    basket_count }})</a><button class="nav-button" id="open-admin" type="button">Owner</button></nav>
         </div>
     </header>
-    <main>{% block content %}{% endblock %}</main>{% block footer %}<footer class="site-footer">
+    <main>{% block content %}{% endblock %}</main>
+    <footer class="site-footer">
         <div class="wrap footer-grid">
             <div>
                 <h3>Dill Flowers</h3>
-                <p>Flowers for everyday moments, weddings and events in Greenock.</p>
+                <p>Flowers for everyday moments and life's occasions.</p>
             </div>
             <div>
-                <h3>Quick links</h3><a href="{{ url_for('home') }}#flowers">Flowers</a><a
+                <h3>Quick links</h3><a href="{{ url_for('home') }}#flowers">Everyday flowers</a><a
                     href="{{ url_for('home') }}#vouchers">Vouchers</a><a
-                    href="{{ url_for('weddings_events') }}">Weddings</a>
+                    href="{{ url_for('consultation',kind='weddings-events') }}">Weddings</a><a
+                    href="{{ url_for('consultation',kind='funerals') }}">Funerals</a><a
+                    href="{{ url_for('seasonal') }}">Seasonal</a>
             </div>
             <div>
-                <h3>Visit</h3>
-                <p>130 W Blackhall St<br>Greenock<br>PA15 1XR</p><a href="https://maps.app.goo.gl/PQTSEmWDh3NzxKww5"
-                    target="_blank">Google Maps ↗</a>
+                <h3>Visit us</h3>
+                <p>130 W Blackhall St<br>Greenock PA15 1XR</p><a href="https://maps.app.goo.gl/PQTSEmWDh3NzxKww5"
+                    target="_blank" rel="noopener noreferrer">Maps</a>
             </div>
             <div>
-                <h3>Contact</h3>
-
-                <a href="tel:+441475910316">
-                    01475 910316
-                </a>
-
-                <a class="footer-instagram" href="https://www.instagram.com/dill__flowers?cnvx=MXNrODBnNjFodThnNg==" target="_blank" rel="noopener noreferrer">
-                    <img src="{{ url_for('static', filename='imgs/insta.png') }}" alt="">
-                    Instagram
-                </a>
+                <h3>Contact</h3><a href="tel:+441475910316">01475 910316</a>
+                <p>Delivery Tuesday to Saturday.</p><a
+                    href="https://www.instagram.com/dill__flowers?cnvx=MXNrODBnNjFodThnNg==">Instagram</a>
             </div>
         </div>
         <div class="wrap newsletter" id="newsletter">
             <div>
                 <h3>Newsletter</h3>
-                <p>Occasional flowers, shop news and seasonal dates.</p>
+                <p>Occasional flowers and shop news.</p>
             </div>
-            <form method="post" action="{{ url_for('newsletter') }}"><input type="email" name="email"
-                    placeholder="Email address" required><button>Subscribe</button></form>{% if subscribed %}<p>Thanks,
-                you're on the list.</p>{% endif %}
+            <form method="post" action="{{ url_for('newsletter') }}"><input name="email" type="email"
+                    placeholder="Email address" required><button>Subscribe</button></form>
         </div>
-        <div class="wrap footer-bottom">© 2026 Dill Flowers</div>
-    </footer>{% endblock %}
-    <dialog id="admin-modal" class="admin-modal">
+        <div class="wrap footer-bottom">© Dill Flowers</div>
+    </footer>
+    <dialog id="admin-modal">
         <div class="modal-heading">
             <h2>Owner</h2><button id="close-admin" type="button">×</button>
         </div>
-        <div id="admin-login"><input id="admin-key" type="password" placeholder="Admin password"><button
+        <div id="admin-login"><input id="admin-key" type="password" placeholder="Password"><button
                 id="admin-login-button">Log in</button></div>
-        <div id="admin-session" hidden>
-            <p>Logged in for 10 minutes of inactivity.</p><button id="admin-logout-button">Log out</button>
-        </div>
+        <div id="admin-session" hidden><span>Logged in · 10-minute session</span><button id="admin-logout-button">Log
+                out</button></div>
         <p id="admin-message"></p>
-        <div id="admin-controls" hidden>{% block admin_controls %}<p>Open the home page to edit product and page images.
-            </p>{% endblock %}</div>
+        <div id="admin-controls" hidden>{% block admin_controls %}Open the home page to edit photos and products.{%
+            endblock %}</div>
     </dialog>
 </body>
 

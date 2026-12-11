@@ -1,81 +1,91 @@
-{% extends "base.html" %}{% block content %}
-<section class="section" id="flowers">
-  <div class="wrap">
-    <p class="eyebrow">Everyday flowers</p>
-    <h2>Made with what's looking good.</h2>
-    <div class="flower-grid">{% for product in flowers %}<a class="product-card"
-        href="{{ url_for('order_product',slug=product['slug']) }}">{% if product['image'] %}<img
-          src="{{ url_for('static',filename='imgs/'+product['image']) }}" alt="{{ product['name'] }}">{% else %}<div
-          class="photo-slot square"><span>bouquet photo</span></div>{% endif %}<h3>{{ product['name'] }}</h3>
-        <p>£{{ '%.2f'|format(product['price_pence']/100) }}</p>
-      </a>{% endfor %}</div>
-  </div>
+{% extends 'base.html' %}{% block content %}<section class="hero">
+    <div class="wrap split">
+        <div>
+            <p class="eyebrow">Dill Flowers · Greenock</p>
+            <h1>Flowers for everyday moments.</h1>
+            <p class="lead">Fresh seasonal flowers, vouchers, weddings and events.</p>
+        </div>
+        <div class="photo-slot">{% if images.hero %}<img src="{{ url_for('static',filename='imgs/'+images.hero) }}"
+                alt="Shop flowers">{% else %}<span>Shop photo</span>{% endif %}</div>
+    </div>
+</section>
+<section class="section rule-top" id="flowers">
+    <div class="wrap">
+        <p class="eyebrow">Everyday flowers</p>
+        <h2>Let Dill pick, or tell us what you love.</h2>
+        <p>Seasonal availability varies. Order Sunday or Monday for a later delivery date; deliveries run Tuesday to
+            Saturday.</p>
+        <div class="flower-grid">{% for p in flowers %}<a class="product-card"
+                href="{{ url_for('order_product',slug=p.slug) }}">{% if p.image %}<img
+                    src="{{ url_for('static',filename='imgs/'+p.image) }}" alt="{{ p.name }}">{% else %}<div
+                    class="photo-slot square">Bouquet photo</div>{% endif %}<h3>{{ p.name }}</h3>
+                <p>£{{ '%.2f'|format(p.price_pence/100) }}</p>
+            </a>{% endfor %}</div>
+    </div>
 </section>
 <section class="section rule-top" id="vouchers">
-  <div class="wrap">
-    <p class="eyebrow">Vouchers</p>
-    <h2>Let them choose.</h2>
-    <div class="voucher-grid">{% for product in vouchers %}<a
-        href="{{ url_for('order_product',slug=product['slug']) }}"><strong>{{ product['name'] }}</strong><span>Order
-          →</span></a>{% endfor %}</div>
-  </div>
+    <div class="wrap">
+        <p class="eyebrow">Vouchers</p>
+        <h2>A little something lovely.</h2>
+        <div class="voucher-grid">{% for p in vouchers %}<a href="{{ url_for('order_product',slug=p.slug) }}">{{ p.name
+                }} <span>eVoucher / delivery / collection →</span></a>{% endfor %}</div>
+    </div>
 </section>
 <section class="section rule-top">
-  <div class="wrap split">
-    <div class="photo-slot">{% if content_images.wedding %}<img
-        src="{{ url_for('static',filename='imgs/'+content_images.wedding) }}" alt="Wedding flowers">{% else
-      %}<span>wedding / event photo</span>{% endif %}</div>
-    <div>
-      <p class="eyebrow">Weddings & events</p>
-      <h2>Flowers planned around your day.</h2>
-      <p>Tell us the date, venue and what you have in mind.</p><a class="button outline"
-        href="{{ url_for('weddings_events') }}">Request a consultation</a>
+    <div class="wrap split">
+        <div class="photo-slot">{% if images.wedding %}<img
+                src="{{ url_for('static',filename='imgs/'+images.wedding) }}" alt="Wedding flowers">{% else %}Wedding
+            photo{% endif %}</div>
+        <div>
+            <p class="eyebrow">Weddings & events</p>
+            <h2>Flowers for your day.</h2>
+            <p>Tell us what you're planning.</p>
+            <div class="actions"><a class="button" href="{{ url_for('consultation',kind='weddings-events') }}">Request
+                    consultation</a><a class="button outline" href="{{ url_for('wedding_gallery') }}">View gallery</a>
+            </div>
+        </div>
     </div>
-  </div>
-</section>
-<section class="section rule-top" id="about">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">About</p>
-      <h2>Dill Flowers</h2>
-      <p>A small independent florist in Greenock, making fresh seasonal flowers for everyday moments and bigger
-        occasions.</p>
-    </div>
-    <div class="photo-slot">{% if content_images.about %}<img
-        src="{{ url_for('static',filename='imgs/'+content_images.about) }}" alt="Dill Flowers">{% else %}<span>shop /
-        team photo</span>{% endif %}</div>
-  </div>
 </section>
 <section class="section rule-top">
-  <div class="wrap">
-    <p class="eyebrow">Kind words</p>
-    <h2>What people say.</h2>
-    <div class="testimonial-grid">
-      <blockquote>“Beautiful flowers and such friendly service.”</blockquote>
-      <blockquote>“Always my first stop when I need flowers.”</blockquote>
-      <blockquote>“Helpful from start to finish.”</blockquote>
+    <div class="wrap split">
+        <div>
+            <p class="eyebrow">Funerals</p>
+            <h2>Thoughtful flowers.</h2>
+            <p>Simple, personal arrangements. Contact us to talk through what you need.</p><a class="button"
+                href="{{ url_for('consultation',kind='funerals') }}">Enquire</a>
+        </div>
+        <div class="photo-slot">{% if images.funeral %}<img
+                src="{{ url_for('static',filename='imgs/'+images.funeral) }}" alt="Funeral flowers">{% else %}Funeral
+            flowers photo{% endif %}</div>
     </div>
-  </div>
 </section>
-<section class="">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Dill Flowers · Greenock</p>
-      <h1>Flowers for everyday moments.</h1>
-      <p class="lead">Fresh seasonal flowers, simple gifting, weddings and events.</p>
+<section class="section rule-top">
+    <div class="wrap split">
+        <div>
+            <p class="eyebrow">About</p>
+            <h2>Dill Flowers</h2>
+            <p>A small independent florist in Greenock, making flowers for everyday moments and bigger occasions.</p>
+        </div>
+        <div class="photo-slot">{% if images.about %}<img src="{{ url_for('static',filename='imgs/'+images.about) }}"
+                alt="Dill Flowers">{% else %}Shop photo{% endif %}</div>
     </div>
-    <div class="photo-slot">{% if content_images.hero %}<img
-        src="{{ url_for('static',filename='imgs/'+content_images.hero) }}" alt="Dill Flowers shop">{% else %}<span>shop
-        / flowers photo</span>{% endif %}</div>
-  </div>
-</section>{% endblock %}{% block admin_controls %}<h3>Page images</h3>{% for slot,label in
-[('hero','Hero'),('wedding','Wedding section'),('about','About section')] %}<form class="image-editor"
-  data-slot="{{ slot }}"><label>{{ label }} image<input type="file" accept="image/png,image/jpeg,image/webp"
-      required></label><button type="submit">Upload & save</button></form>{% endfor %}<h3>Products</h3>{% for product in
-flowers+vouchers %}<form class="product-editor" data-id="{{ product['id'] }}"><label>Name<input name="name"
-      value="{{ product['name'] }}"></label><label>Price (£)<input name="price" type="number" step="0.01"
-      value="{{ '%.2f'|format(product['price_pence']/100) }}"></label><label>Description<textarea
-      name="description">{{ product['description'] }}</textarea></label><label>Image<input name="image_upload"
-      type="file" accept="image/png,image/jpeg,image/webp"></label><label><input name="active" type="checkbox" {% if
-      product['active'] %}checked{% endif %}> Active</label><button type="submit">Save {{ product['name'] }}</button>
-</form>{% endfor %}{% endblock %}
+</section>
+<section class="section rule-top">
+    <div class="wrap">
+        <p class="eyebrow">Kind words</p>
+        <h2>What people say.</h2>
+        <div class="testimonials">
+            <blockquote>Customer testimonial placeholder</blockquote>
+            <blockquote>Customer testimonial placeholder</blockquote>
+            <blockquote>Customer testimonial placeholder</blockquote>
+        </div>
+    </div>
+</section>{% endblock %}{% block admin_controls %}<h3>Page photos</h3>{% for slot in
+['hero','wedding','funeral','about'] %}<form class="image-editor" data-slot="{{ slot }}"><label>{{ slot|title }}
+        image<input type="file" accept="image/png,image/jpeg,image/webp" required></label><button>Upload & save</button>
+</form>{% endfor %}<h3>Products</h3>{% for p in flowers+vouchers %}<form class="product-editor" data-id="{{ p.id }}">
+    <label>Name<input name="name" value="{{ p.name }}"></label><label>Price (£)<input name="price" type="number"
+            step="0.01" value="{{ '%.2f'|format(p.price_pence/100) }}"></label><label>Description<textarea
+            name="description">{{ p.description }}</textarea></label><label>Photo<input name="image_upload" type="file"
+            accept="image/png,image/jpeg,image/webp"></label><label><input name="active" type="checkbox" {% if p.active
+            %}checked{% endif %}> Active</label><button>Save {{ p.name }}</button></form>{% endfor %}{% endblock %}

@@ -1,1 +1,18 @@
-{% extends "base.html" %}{% block title %}Basket | Dill Flowers{% endblock %}{% block content %}<section class="section"><div class="wrap narrow"><p class="eyebrow">Basket</p><h1>Your order.</h1>{% for item in items %}<article class="basket-item"><div><strong>{{ item.product['name'] }}</strong><p>{{ item.quantity }} × £{{ '%.2f'|format(item.product['price_pence']/100) }}</p>{% if item.preferences %}<small>{{ item.preferences }}</small>{% endif %}</div><div><strong>£{{ '%.2f'|format(item.line_total/100) }}</strong><form method="post" action="{{ url_for('remove_from_basket',index=item.index) }}"><button class="link-button">Remove</button></form></div></article>{% else %}<p>Your basket is empty.</p>{% endfor %}{% if items %}<div class="basket-total"><span>Total</span><strong>£{{ '%.2f'|format(total/100) }}</strong></div><a class="button" href="{{ url_for('checkout') }}">Continue to checkout</a>{% endif %}</div></section>{% endblock %}
+{% extends 'base.html' %}{% block content %}<section class="section">
+    <div class="wrap narrow">
+        <h1>Basket</h1>{% for x in lines %}<div class="basket-line">
+            <div><strong>{{ x.product.name }}</strong>
+                <p>{{ x.quantity }} × £{{ '%.2f'|format(x.product.price_pence/100) }}</p>{% if x.florist_choice %}<p>
+                    Florist's choice</p>{% endif %}{% if x.voucher_method %}<p>Voucher: {{ x.voucher_method }}</p>{%
+                endif %}{% if x.preferences %}<p>{{ x.preferences }}</p>{% endif %}
+            </div>
+            <div>£{{ '%.2f'|format(x.cost/100) }}<form method="post"
+                    action="{{ url_for('remove_basket',index=x.index) }}"><button class="text-button">Remove</button>
+                </form>
+            </div>
+        </div>{% else %}<p>Your basket is empty.</p>{% endfor %}{% if lines %}<h2>Subtotal £{{ '%.2f'|format(total/100)
+            }}</h2>
+        <p>Delivery charge calculated at checkout.</p><a class="button" href="{{ url_for('checkout') }}">Checkout</a>{%
+        endif %}
+    </div>
+</section>{% endblock %}
